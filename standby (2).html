@@ -8,6 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>StandBy</title>
+<link id="mfs" rel="manifest">
+<link id="ati" rel="apple-touch-icon">
+<meta name="application-name" content="StandBy">
+<meta name="apple-mobile-web-app-title" content="StandBy">
 <style>
 :root{--ac:#ff9f0a;--fg:#f2f2f7;--cd:#1c1c1e;--w:#f2f2f7;--g:#8e8e93;--t:#1c1c1e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -321,6 +325,17 @@ body:not(.mini) #mc,body[data-v="0"] #mc,body[data-v="1"] #mc{display:none}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0'),TAU=Math.PI*2;
 const R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const LS={g:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* PWA: manifiesto web e icono generados en runtime (funciona también abriendo el archivo localmente) */
+(()=>{try{
+  const cv=document.createElement('canvas');cv.width=cv.height=512;const x=cv.getContext('2d');
+  x.fillStyle='#000';x.fillRect(0,0,512,512);x.strokeStyle='#ff9f0a';x.lineWidth=26;x.lineCap='round';
+  x.beginPath();x.arc(256,256,170,-Math.PI/2,Math.PI*1.15);x.stroke();
+  x.fillStyle='#f2f2f7';x.font='300 210px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('12',256,268);
+  const ic=cv.toDataURL('image/png');
+  try{$('#ati').setAttribute('href',ic)}catch(e){}
+  const mf={name:'StandBy',short_name:'StandBy',description:'Modo StandBy para el móvil',start_url:location.href.split('#')[0],scope:'./',display:'standalone',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#000000',theme_color:'#000000',icons:[{src:ic,sizes:'512x512',type:'image/png',purpose:'any'},{src:ic,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  $('#mfs').setAttribute('href',URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'})));
+}catch(e){}})();
 const D={h12:0,zero:0,sec:1,blink:1,loc:'es',fd:1,wn:0,df:'long',acOn:0,ac:'#ff9f0a',fgOn:0,fg:'#f2f2f7',ff:'r',fw:200,k:1,glow:0,nc:'#ff2a2a',bar:1,ftb:1,dts:1,idle:4,rot:0,bi:4,bs:60,edge:1,inv:0,n1:22,n0:7,lx:5,ch:'bell',st:0,auto:0,al:'07:00',alon:0,u:'C',gps:1,lat:'',lon:'',tz:'America/New_York,Europe/London,Asia/Tokyo,Australia/Sydney',evn:'',evd:'',note:'Hola ✨',pm:'none',rnd:0,ps:0,bg:'#000000',ls:0,th:'none',mini:0,nd:0,sw:50,lp:1,dt:'dim',vib:1,pn:4,plb:20,snz:9,hch:0,city:'',cq:'',hv0:0,hv1:0,hv2:0,hv3:0,hv4:0,hv5:0,hv6:0,hv7:0,hv8:0,hv9:0};
 const S=Object.assign({},D,LS.g('sb_set',{})),sS=()=>LS.s('sb_set',S);
 const FF={r:'ui-rounded,"SF Pro Rounded",system-ui,sans-serif',s:'system-ui,Roboto,"Helvetica Neue",Arial,sans-serif',f:'ui-serif,Georgia,"Times New Roman",serif',m:'ui-monospace,"SF Mono",Menlo,Consolas,monospace',c:'"Arial Narrow","Roboto Condensed",system-ui,sans-serif',i:'Impact,"Arial Black",sans-serif'};
@@ -437,7 +452,13 @@ const imgs=$$('#v3 img');
 const nextPhoto=()=>{if(!P.urls.length)return;P.i=S.rnd&&P.urls.length>1?Math.floor(Math.random()*P.urls.length):(P.i+1)%P.urls.length;P.f=1-P.f;const a=imgs[P.f],o=imgs[1-P.f];
   a.classList.remove('kb');a.src=P.urls[P.i];a.style.transformOrigin=`${R(20,80)}% ${R(20,80)}%`;void a.offsetWidth;a.classList.add('on');if(P.cfg.kb)a.classList.add('kb');o.classList.remove('on')};
 const sched=()=>{clearTimeout(P.t);P.t=setTimeout(()=>{if(vw==3)nextPhoto();sched()},(+S.ps||P.cfg.s)*1000)};
-$('#pf').onchange=e=>{const fl=[...e.target.files];if(!fl.length)return;P.urls.forEach(u=>URL.revokeObjectURL(u));P.urls=fl.map(f=>URL.createObjectURL(f));P.i=-1;$('#pe').style.display='none';nextPhoto();sched()};
+$('#pf').onchange=e=>{const fl=[...e.target.files];if(!fl.length)return;P.urls.forEach(u=>URL.revokeObjectURL(u));P.urls=fl.map(f=>URL.createObjectURL(f));P.i=-1;$('#pe').style.display='none';nextPhoto();sched();pSave(fl)};
+/* Persistencia de fotos: se guardan los archivos reales en IndexedDB y se recuperan al recargar */
+const PIDB=()=>new Promise((rs,rj)=>{try{const q=indexedDB.open('sb_photos',1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('p'))q.result.createObjectStore('p',{keyPath:'n'})};q.onsuccess=()=>rs(q.result);q.onerror=()=>rj(q.error)}catch(e){rj(e)}});
+const pClear=()=>PIDB().then(db=>new Promise(rs=>{const tx=db.transaction('p','readwrite');tx.objectStore('p').clear();tx.oncomplete=tx.onerror=()=>{tx.done=true;setTimeout(rs,0)}})).catch(()=>{});
+const pSave=fl=>{pClear().then(()=>PIDB()).then(db=>Promise.all(fl.map(f=>new Promise(rs=>{const rd=new FileReader();rd.onload=()=>{try{const tx=db.transaction('p','readwrite');tx.objectStore('p').put({n:f.name||String(Date.now()),t:f.type||'image/jpeg',d:rd.result});tx.oncomplete=tx.onerror=()=>rs()}catch(e){rs()}};rd.onerror=()=>rs();rd.readAsDataURL(f)})))).catch(()=>{})};
+const pLoad=()=>{if(!window.indexedDB||!window.FileReader)return;PIDB().then(db=>new Promise((rs,rj)=>{const os=db.transaction('p').objectStore('p').getAll();os.onsuccess=()=>rs(os.result||[]);os.onerror=()=>rj(os.error)})).then(rows=>{if(!rows||!rows.length)return;P.urls.forEach(u=>URL.revokeObjectURL(u));P.urls=[];rows.forEach(r=>{try{const b=atob(String(r.d).split(',')[1]||''),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);P.urls.push(URL.createObjectURL(new Blob([a],{type:r.t})))}catch(e){}});if(P.urls.length){P.i=-1;$('#pe').style.display='none';nextPhoto();sched()}}).catch(()=>{})};
+pLoad();
 
 /* ================= Temporizador / Pomodoro ================= */
 const T={ph:'w',left:1500,run:0,end:0};
@@ -521,7 +542,9 @@ const net=()=>{const c=navigator.connection;$('#nw').textContent=!navigator.onLi
 net();['online','offline'].forEach(e=>addEventListener(e,()=>{net();if(navigator.onLine)getW()}));setInterval(net,5000);if(navigator.connection)navigator.connection.addEventListener('change',net);
 
 /* ================= Entrada: pantalla completa, horizontal y Wake Lock ================= */
-let wl;const wake=async()=>{try{wl=await navigator.wakeLock.request('screen')}catch(e){}};
+let wl,wlOk=false;const wake=async()=>{try{wl=await navigator.wakeLock.request('screen');wlOk=true;if(wl.addEventListener)wl.addEventListener('release',()=>{wlOk=false;if(entered&&!document.hidden)setTimeout(wake,1000)})}catch(e){wlOk=false}};
+$('#app').addEventListener('touchstart',()=>{if(entered&&document.visibilityState=='visible'&&!wlOk)wake()},{passive:true});
+setInterval(()=>{if(entered&&document.visibilityState=='visible')wake()},60000);
 $('#gate').addEventListener('click',async()=>{const r=document.documentElement;
   try{await(r.requestFullscreen||r.webkitRequestFullscreen).call(r,{navigationUI:'hide'})}catch(e){}
   try{await screen.orientation.lock('landscape')}catch(e){}
@@ -575,7 +598,11 @@ SC.forEach(([t,it])=>{const s=E('section');s.append(E('h3','',t));it.forEach(([k
   if(ty=='s'){i=E('select');ex.forEach(([v,n])=>{const o=E('option','',n);o.value=v;i.append(o)})}else if(ty=='a')i=E('textarea');
   else{i=E('input');i.type={b:'checkbox',c:'color',r:'range',n:'number',h:'time',d:'date',t:'text'}[ty];if(ty=='r'||ty=='n'){i.min=ex[0];i.max=ex[1];if(ex[2])i.step=ex[2]}}
   const val=k=='_dim'?dim:S[k];if(ty=='b')i.checked=!!val;else i.value=val;
-  i.addEventListener('input',()=>{if(k=='_dim'){setDim(+i.value);LS.s('sb_dim',dim);return}S[k]=ty=='b'?(i.checked?1:0):typeof D[k]=='number'?+i.value:i.value;sS();applyS();post()});r.append(i);s.append(r)});sb.append(s)});
+  i.addEventListener('input',()=>{if(k=='_dim'){setDim(+i.value);LS.s('sb_dim',dim);return}
+    if(/^hv\d$/.test(k)&&i.checked&&!Object.keys(D).some(x=>/^hv\d$/.test(x)&&!S[x])){i.checked=false;toast('No puedes ocultar todas las vistas');return}
+    S[k]=ty=='b'?(i.checked?1:0):typeof D[k]=='number'?+i.value:i.value;sS();applyS();post()});r.append(i);s.append(r)});sb.append(s)});
+/* Seguridad: si todas las vistas estuvieran ocultas (p. ej. por una importación), se muestra la actual */
+if(Object.keys(D).every(k=>/^hv\d$/.test(k)&&S[k])){S['hv'+vw]=0;sS()}
 const bk=E('section'),ta=E('textarea'),bt=(t,f)=>{const b=E('button','',t);b.style.margin='6px 6px 0 0';b.onclick=f;return b};bk.append(E('h3','','Copia de seguridad y mantenimiento'));ta.style.cssText='width:100%;height:64px;background:#161618;color:#f2f2f7;border:1px solid #2c2c2e;border-radius:10px;padding:6px;font-size:12px;user-select:text;-webkit-user-select:text';
 bk.append(ta,bt('Exportar',()=>{ta.value=JSON.stringify({...S,_tasks:tasks,_alarms:AL});ta.select()}),bt('Importar',()=>{try{const o=JSON.parse(ta.value);Object.keys(D).forEach(k=>{if(k in o)S[k]=o[k]});sS();if(o._tasks)LS.s('sb_tasks',o._tasks);if(o._alarms)LS.s('sb_alarms',o._alarms);location.reload()}catch(e){ta.value='JSON no válido'}}),bt('Borrar tareas hechas',()=>{tasks=tasks.filter(t=>!t.d);LS.s('sb_tasks',tasks);rTasks()}),bt('Restablecer todo',()=>{try{localStorage.removeItem('sb_set')}catch(e){}location.reload()}));sb.append(bk);
 $('#bg').onclick=()=>$('#set').classList.add('open');$('#sx').onclick=()=>{$('#set').classList.remove('open');getW()};
@@ -585,7 +612,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape')$('#set').classList.remove('op
 let alF='',alR=0,slT;
 function stopAl(){clearInterval(alR);$('#alarm').classList.remove('on')}
 $('#alarm').onclick=stopAl;
-let SN=null,FK={};const once=k=>{if(FK[k])return 0;if(Object.keys(FK).length>80)FK={};return FK[k]=1};
+let SN=null,FK={},AL=LS.g('sb_alarms',[]);const once=k=>{if(FK[k])return 0;if(Object.keys(FK).length>80)FK={};return FK[k]=1};
 function ringAl(t){$('#alt').textContent=t;$('#alarm').classList.add('on');chime();vib();clearInterval(alR);alR=setInterval(()=>{chime();vib()},2200);setTimeout(stopAl,12e4)}
 $('#snz').onclick=e=>{e.stopPropagation();const d=new Date(Date.now()+S.snz*6e4);SN=pad(d.getHours())+':'+pad(d.getMinutes());stopAl();toast('Pospuesta '+S.snz+' min')};
 setInterval(()=>{const d=new Date(),hh=pad(d.getHours())+':'+pad(d.getMinutes()),dk=d.toDateString()+hh,dw=(d.getDay()+6)%7;
@@ -610,7 +637,7 @@ function rAmb(d){const m=vi[8],tt=performance.now()/1e3,mc=$('#amc'),h=hm(d);if(
     $('#bc').style.transform=`scale(${k})`;if($('#bl').textContent!==bl)$('#bl').textContent=bl}}
 
 /* ================= Alarmas múltiples ================= */
-let AL=LS.g('sb_alarms',[]),ad=[1,1,1,1,1,0,0];const DL=['L','M','X','J','V','S','D'],sAL=()=>LS.s('sb_alarms',AL);
+let ad=[1,1,1,1,1,0,0];const DL=['L','M','X','J','V','S','D'],sAL=()=>LS.s('sb_alarms',AL);
 function nextAl(){const n=new Date();let best=null;AL.forEach(a=>{if(!a.on)return;for(let k=0;k<8;k++){const t=new Date(n);t.setDate(n.getDate()+k);const[h,m]=a.t.split(':');t.setHours(+h,+m,0,0);if(t<=n)continue;if(a.d.some(x=>x)&&!a.d[(t.getDay()+6)%7])continue;if(!best||t<best.t)best={t,a};break}});return best}
 function rAln(){const el=$('#aln'),n=nextAl();if(!n)el.innerHTML='<b>--:--</b><span>Sin alarmas activas</span>';else{const mm=Math.round((n.t-new Date())/6e4);el.innerHTML=`<b>${n.a.t}</b><span>${n.a.l||'Alarma'}   en ${mm>=60?Math.floor(mm/60)+' h ':''}${mm%60} min</span>`}}
 function rAl(){const L=$('#als');L.innerHTML='';
