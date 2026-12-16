@@ -14,8 +14,15 @@ export const D = {
 };
 
 export let S = Object.assign({}, D, LS.g('sb_set', {}));
-export const sS = () => saveDual('sb_set', S);
-
+let _sT = null;
+export const sS = () => {
+  clearTimeout(_sT);
+  _sT = setTimeout(() => saveDual('sb_set', S), 500);
+};
+export const sSNow = () => {
+  clearTimeout(_sT);
+  saveDual('sb_set', S);
+};
 /* Estado compartido entre módulos */
 export const ctx = {
   vw: 0,

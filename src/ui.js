@@ -60,3 +60,31 @@ export function makeUi({ go, chv, nxV, dbl, setDim, saveDim, getDim }) {
 
   return { wakeUI };
 }
+export function showUpdateToast(onAccept) {
+  const t = document.getElementById('updateToast');
+  if (t) return;
+  const el = document.createElement('div');
+  el.id = 'updateToast';
+  el.innerHTML = `
+    <span>Nueva versión disponible</span>
+    <button id="updateNow">Actualizar</button>
+    <button id="updateLater" aria-label="Cerrar">✕</button>
+  `;
+  el.style.cssText = `
+    position: fixed; left: 50%; top: max(16px, env(safe-area-inset-top));
+    transform: translateX(-50%); z-index: 70;
+    background: #1c1c1e; border: 1px solid #2c2c2e;
+    border-radius: 999px; padding: 10px 14px 10px 18px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: system-ui, sans-serif; font-size: 13px; color: #f2f2f7;
+    box-shadow: 0 8px 30px rgba(0,0,0,.6);
+    animation: cbIn .35s ease-out;
+  `;
+  el.querySelector('#updateNow').onclick = () => { el.remove(); onAccept(); };
+  el.querySelector('#updateLater').onclick = () => el.remove();
+  el.querySelector('#updateNow').style.cssText =
+    'background:#ff9f0a;color:#000;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer';
+  el.querySelector('#updateLater').style.cssText =
+    'background:#2c2c2e;color:#f2f2f7;border:0;border-radius:50%;width:26px;height:26px;padding:0;font:inherit;cursor:pointer';
+  document.body.append(el);
+}

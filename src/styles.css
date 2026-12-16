@@ -2090,3 +2090,50 @@
             font-size: 16px;
             padding: 12px 28px
         }
+        /* ===== Banner de cookies ===== */
+#cookieBanner {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(560px, calc(100vw - 32px));
+  background: #0e0e10;
+  border: 1px solid #2c2c2e;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,.6);
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--w);
+  animation: cbIn .35s ease-out;
+}
+@keyframes cbIn { from { opacity: 0; transform: translate(-50%, 20px); } }
+#cookieBanner .cb-txt { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+#cookieBanner .cb-txt strong { font-size: 14px; font-weight: 600; }
+#cookieBanner .cb-txt span { color: var(--g); line-height: 1.4; }
+#cookieBanner .cb-btns { display: flex; gap: 8px; flex: none; }
+#cookieBanner button {
+  font: inherit;
+  font-size: 13px;
+  border-radius: 999px;
+  padding: 8px 16px;
+  border: 1px solid #2c2c2e;
+  background: #161618;
+  color: var(--w);
+  cursor: pointer;
+}
+#cookieBanner button:active { background: #2c2c2e; }
+#cookieBanner #cbAccept {
+  background: #ff9f0a;
+  color: #000;
+  border: 0;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  #cookieBanner { flex-direction: column; align-items: stretch; }
+  #cookieBanner .cb-btns { justify-content: flex-end; }
+}

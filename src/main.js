@@ -1,5 +1,5 @@
 import { $, $$, pad, clamp } from './utils.js';
-import { S, sS, ctx, initVariants, D } from './state.js';
+import { S, sS, ssNow, ctx, initVariants, D } from './state.js';
 import { LS, saveDual, loadDual, requestPersistentStorage } from './storage.js';
 import { mkClock, fh, hm } from './clocks.js';
 import { rW, fetchWeather, getW } from './weather.js';
@@ -14,6 +14,9 @@ import { rAl, initAlarmsControls } from './alarms.js';
 import { rBigClock } from './bigclock.js';
 import { buildSet } from './settings.js';
 import { makeUi } from './ui.js';
+import { initBackupControls } from './backup.js';
+import { initCookies } from './cookies.js';
+import { showUpdateToast } from './ui.js';
 
 requestPersistentStorage();
 
@@ -337,20 +340,38 @@ requestAnimationFrame(frame);
 ui.wakeUI();
 requestAnimationFrame(starsLoop);
 
+/* Backup */
+initBackupControls();
+
+/* Cookies */
+initCookies();
+
+/* Guardado forzoso en cierre / pestaña oculta */
+addEventListener('beforeunload', () => sSNow());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) sSNow();
+});
+
+
 /* Service Worker */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' })
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
       .then(reg => {
+        const notify = () => {
+          showUpdateToast(() => {
+            if (reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
+            else if (reg.installing) reg.installing.postMessage('SKIP_WAITING');
+            location.reload();
+          });
+        };
         reg.addEventListener('updatefound', () => {
           const nw = reg.installing;
-          nw.addEventListener('statechange', () => {
-            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-              nw.postMessage('SKIP_WAITING');
-              setTimeout(() => location.reload(), 500);
-            }
+          nw && nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) notify();
           });
         });
-      }).catch(()=>{});
+      })
+      .catch(() => {});
   });
 }

@@ -14,16 +14,47 @@ export function buildSet(applySet, NAMES, A0, A1, rW, vi, vw) {
     });
     return s;
   };
-  const mkChk = (k) => { const i = document.createElement('input'); i.type='checkbox'; i.checked = !!S[k]; i.onchange = () => { S[k] = i.checked ? 1 : 0; sS(); applySet(); }; return i; };
-  const mkNum = (k, min, max, step) => { const i = document.createElement('input'); i.type='number'; i.min=min; i.max=max; i.step=step; i.value=S[k]; i.onchange = () => { S[k] = +i.value; sS(); applySet(); }; return i; };
+  const mkChk = (k) => {
+    const i = document.createElement('input');
+    i.type = 'checkbox';
+    i.checked = !!S[k];
+    i.onchange = () => { S[k] = i.checked ? 1 : 0; sS(); applySet(); };
+    return i;
+  };
+  const mkNum = (k, min, max, step) => {
+    const i = document.createElement('input');
+    i.type = 'number';
+    i.min = min; i.max = max; i.step = step;
+    i.value = S[k];
+    i.onchange = () => { S[k] = +i.value; sS(); applySet(); };
+    return i;
+  };
   const mkSel = (k, opts) => {
     const s = document.createElement('select');
-    opts.forEach(([v,l]) => { const o = document.createElement('option'); o.value=v; o.textContent=l; if (S[k]==v) o.selected=true; s.append(o); });
+    opts.forEach(([v, l]) => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = l;
+      if (S[k] == v) o.selected = true;
+      s.append(o);
+    });
     s.onchange = () => { S[k] = s.value; sS(); applySet(); };
     return s;
   };
-  const mkTxt = (k) => { const i = document.createElement('input'); i.type='text'; i.value=S[k]||''; i.oninput = () => { S[k]=i.value; sS(); applySet(); }; return i; };
-  const mkColor = (k) => { const i = document.createElement('input'); i.type='color'; i.value=S[k]; i.oninput = () => { S[k]=i.value; sS(); applySet(); }; return i; };
+  const mkTxt = (k) => {
+    const i = document.createElement('input');
+    i.type = 'text';
+    i.value = S[k] || '';
+    i.oninput = () => { S[k] = i.value; sS(); applySet(); };
+    return i;
+  };
+  const mkColor = (k) => {
+    const i = document.createElement('input');
+    i.type = 'color';
+    i.value = S[k];
+    i.oninput = () => { S[k] = i.value; sS(); applySet(); };
+    return i;
+  };
+
   SET_BODY.innerHTML = '';
   SET_BODY.append(
     sec('Formato de hora', [
@@ -80,7 +111,12 @@ export function buildSet(applySet, NAMES, A0, A1, rW, vi, vw) {
       ['Evento fecha', mkTxt('evd')]
     ]),
     sec('Nota', [
-      ['Texto', (() => { const t = document.createElement('textarea'); t.value = S.note; t.oninput = () => { S.note = t.value; sS(); applySet(); }; return t; })()]
+      ['Texto', (() => {
+        const t = document.createElement('textarea');
+        t.value = S.note;
+        t.oninput = () => { S.note = t.value; sS(); applySet(); };
+        return t;
+      })()]
     ]),
     sec('Foto', [
       ['Aleatorio', mkChk('rnd')],
@@ -94,15 +130,82 @@ export function buildSet(applySet, NAMES, A0, A1, rW, vi, vw) {
       ['Longitud', mkTxt('lon')]
     ]),
     sec('Zonas horarias', [
-      ['Zonas (coma)', (() => { const i = document.createElement('textarea'); i.value = S.tz; i.oninput = () => { S.tz = i.value; sS(); applySet(); }; return i; })()]
+      ['Zonas (coma)', (() => {
+        const i = document.createElement('textarea');
+        i.value = S.tz;
+        i.oninput = () => { S.tz = i.value; sS(); applySet(); };
+        return i;
+      })()]
     ]),
     sec('Vistas', NAMES.map((n, i) => ['Ocultar ' + n, mkChk('hv' + i)])),
     sec('Calendario externo', [
-      ['Google Calendar (abrir URL)', (() => { const b = document.createElement('button'); b.textContent = 'Abrir'; b.onclick = googleCalUrl; return b; })()],
-      ['Exportar .ICS', (() => { const b = document.createElement('button'); b.textContent = 'Descargar'; b.onclick = exportICS; return b; })()]
+      ['Google Calendar (abrir URL)', (() => {
+        const b = document.createElement('button');
+        b.textContent = 'Abrir';
+        b.onclick = googleCalUrl;
+        return b;
+      })()],
+      ['Exportar .ICS', (() => {
+        const b = document.createElement('button');
+        b.textContent = 'Descargar';
+        b.onclick = exportICS;
+        return b;
+      })()]
+    ]),
+    sec('Copia de seguridad', [
+      ['Exportar todos los datos', (() => {
+        const b = document.createElement('button');
+        b.textContent = 'Descargar .json';
+        b.onclick = () => import('./backup.js').then(m => m.exportBackup());
+        return b;
+      })()],
+      ['Importar copia', (() => {
+        const b = document.createElement('button');
+        b.textContent = 'Elegir archivo';
+        b.onclick = () => $('#backupFile').click();
+        return b;
+      })()]
+    ]),
+    sec('Cookies y analítica', [
+      ['Google Analytics', (() => {
+        const b = document.createElement('button');
+        b.textContent = localStorage.getItem('sb_cookie') === 'accept'
+          ? 'Aceptado · Revocar'
+          : 'Rechazado · Aceptar';
+        b.onclick = () => {
+          const cur = localStorage.getItem('sb_cookie');
+          if (cur === 'accept') {
+            localStorage.setItem('sb_cookie', 'reject');
+            alert('Analítica desactivada. Recarga la app para aplicar.');
+          } else {
+            localStorage.setItem('sb_cookie', 'accept');
+            alert('Analítica activada. Recarga la app para aplicar.');
+          }
+          buildSet(applySet, NAMES, A0, A1, rW, ctx.vi, ctx.vw);
+        };
+        return b;
+      })()]
     ]),
     sec('Actualizar PWA', [
-      ['Forzar recarga desde red', (() => { const b = document.createElement('button'); b.textContent = 'Actualizar'; b.onclick = () => { caches.keys().then(k => Promise.all(k.map(x => caches.delete(x)))).then(() => location.reload()); }; return b; })()]
+      ['Forzar recarga desde red', (() => {
+        const b = document.createElement('button');
+        b.textContent = 'Actualizar';
+        b.onclick = () => {
+          caches.keys()
+            .then(k => Promise.all(k.map(x => caches.delete(x))))
+            .then(() => location.reload());
+        };
+        return b;
+      })()]
     ])
   );
+
+  if (!$('#backupFile')) {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.id = 'backupFile';
+    inp.accept = 'application/json,.json';
+    inp.style.display = 'none';
+    document.body.append(inp);
+  }
 }
