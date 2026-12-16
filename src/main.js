@@ -1,5 +1,5 @@
 import { $, $$, pad, clamp } from './utils.js';
-import { S, sS, ssNow, ctx, initVariants, D } from './state.js';
+import { S, sS, sSnow, ctx, initVariants, D } from './state.js';
 import { LS, saveDual, loadDual, requestPersistentStorage } from './storage.js';
 import { mkClock, fh, hm } from './clocks.js';
 import { rW, fetchWeather, getW } from './weather.js';
