@@ -54,8 +54,8 @@ export function makeUi({ go, chv, nxV, dbl, setDim, saveDim, getDim }) {
     if (e.target.tagName == 'INPUT') return;
     if (e.key == 'ArrowRight') go(nxV(1), 1);
     if (e.key == 'ArrowLeft') go(nxV(-1), 1);
-    if (e.key == 'ArrowUp') chv(1);
-    if (e.key == 'ArrowDown') chv(-1);
+    if (e.key == 'ArrowUp') chv(-1);
+    if (e.key == 'ArrowDown') chv(1);
   });
 
   return { wakeUI };
