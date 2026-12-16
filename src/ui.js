@@ -1,6 +1,6 @@
-import { $, $$, clamp } from './utils.js';
-import { S, ctx, saveDual, sS } from './state.js';
-import { LS } from './storage.js';
+import { $, clamp } from './utils.js';
+import { S, ctx } from './state.js';
+import { saveDual } from './storage.js';
 
 export let g = null, lpT = null, lastTap = 0, idleT = null, rotT = null;
 
