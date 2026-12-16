@@ -6,7 +6,7 @@ const CORE = [
   './src/utils.js', './src/audio.js', './src/clocks.js', './src/weather.js',
   './src/photos.js', './src/timer.js', './src/calendar.js', './src/world.js',
   './src/info.js', './src/ambient.js', './src/alarms.js', './src/bigclock.js',
-  './src/settings.js', './src/calendarExport.js', './src/ui.js', './favicon.ico', '.icon-192.png', './src/backup.js', './src/cookies.js'
+  './src/settings.js', './src/calendarExport.js', './src/ui.js', './favicon.ico', './src/backup.js', './src/cookies.js'
 ];
 
 self.addEventListener('install', e => {
