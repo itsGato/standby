@@ -68,13 +68,4 @@ Además, incluye una herramienta de **Exportar / Importar en JSON** para guardar
 
 ---
 
-## 📄 Licencia
-
-Este proyecto está bajo la licencia **Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)**.
-
-* **Atribución (BY):** Debes dar crédito de manera adecuada, brindar un enlace a la licencia e indicar si se han realizado cambios.
-* **NoComercial (NC):** No puedes hacer uso del material con propósitos comerciales.
-* **CompartirIgual (SA):** Si remezclas, transformas o creas a partir del material, debes distribuir tu contribución bajo la misma licencia del original.
-
-Para más detalles, consulta el texto completo de la licencia en [Creative Commons CC BY-NC-SA 4.0](https://creativecommons.org).
 *Atención: este proyecto ha sido hecho con Inteligencia Artificial bajo supervision de un humano.*
