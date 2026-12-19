@@ -2,7 +2,7 @@ import { $, $$, pad, clamp } from './utils.js';
 import { S, sS, sSNow, ctx, initVariants, D } from './state.js';
 import { LS, saveDual, loadDual, requestPersistentStorage } from './storage.js';
 import { mkClock, fh, hm } from './clocks.js';
-import { rW, fetchWeather, getW } from './weather.js';
+import { rW, fetchWeather, getW, scheduleWeatherRefresh } from './weather.js';
 import { P, nextPhoto, sched, handleFiles, pLoad } from './photos.js';
 import { initAudio, initAudioControls, suspendAudio, resumeAudio } from './audio.js';
 import { initTimer, initTimerControls, rT, tReset, swR, setVi4 } from './timer.js';
@@ -225,6 +225,7 @@ function applySet() {
   NAMES.forEach((_, i) => document.body.classList.toggle('hv' + i, !!S['hv' + i]));
   A0(ctx.vi[0]); A1(ctx.vi[1]);
   paint(new Date());
+  if (ctx.entered) scheduleWeatherRefresh(() => { rW(V2, ctx.vi); foot(); });
 }
 
 /* Ajustes */
@@ -317,6 +318,7 @@ $('#gate').addEventListener('click', async () => {
   initAudio();
   wake();
   fetchWeather(() => { rW(V2, ctx.vi); foot(); });
+  scheduleWeatherRefresh(() => { rW(V2, ctx.vi); foot(); });
   ctx.entered = true;
   document.body.classList.add('in');
   $('#gate').classList.add('x');
