@@ -17,7 +17,7 @@ import { makeUi } from './ui.js';
 import { initBackupControls } from './backup.js';
 import { initCookies } from './cookies.js';
 import { showUpdateToast } from './ui.js';
-import { initGovee } from './govee.js';
+import { initGovee, isGoveeEnabled, activateGoveeView } from './govee.js';
 
 requestPersistentStorage();
 
@@ -378,3 +378,15 @@ if ('serviceWorker' in navigator) {
       .catch(() => {});
   });
 }
+/* ===== Govee: integración con la vista ===== */
+window.addEventListener('govee-enabled', () => {
+  if (!NAMES.includes('Govee')) {
+    VAR.push([{ n:'Govee', f:'gv' }]);
+    NAMES.push('Govee');
+    ctx.vi.push(0);
+    /* Reconstruir los puntos de navegación */
+    dots.innerHTML = '';
+    NAMES.forEach(() => dots.appendChild(document.createElement('i')));
+    vd();
+  }
+});
