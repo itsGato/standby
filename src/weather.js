@@ -6,6 +6,24 @@ let fxc = null;
 let wst = 'load';
 let lastFetch = 0;
 
+let refreshTimer = null;
+
+export function scheduleWeatherRefresh(onUpdate) {
+  if (refreshTimer) {
+    clearTimeout(refreshTimer);
+    refreshTimer = null;
+  }
+  const min = parseFloat(S.wrefresh);
+  if (!min || min < 0) return; // "nunca" = -1 o 0
+  const ms = min * 60 * 1000;
+  const tick = () => {
+    if (navigator.onLine && ctx.entered) {
+      fetchWeather(onUpdate);
+    }
+    refreshTimer = setTimeout(tick, ms);
+  };
+  refreshTimer = setTimeout(tick, ms);
+}
 export function getW() { return ctx.W; }
 
 export function rW(V2, vi) {
