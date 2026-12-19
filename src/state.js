@@ -12,7 +12,10 @@ export const D = {
   hch:0, city:'', cq:'',
   hv0:0, hv1:0, hv2:0, hv3:0, hv4:0, hv5:0, hv6:0, hv7:0, hv8:0, hv9:0, hv10:0
 };
-
+export const D = {
+  /* ...lo que ya tengas... */
+  wrefresh: 10,
+};
 export let S = Object.assign({}, D, LS.g('sb_set', {}));
 let _sT = null;
 export const sS = () => {
