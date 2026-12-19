@@ -1430,45 +1430,58 @@
         }
 
         #set {
-            position: fixed;
-            inset: 0;
-            z-index: 25;
-            background: rgba(0, 0, 0, .95);
-            display: none;
-            flex-direction: column;
-            padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))
-        }
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: rgba(0, 0, 0, .95);
+  display: none;
+  flex-direction: column;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+#set.open { display: flex; }
 
-        #set.open {
-            display: flex
-        }
+.sh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  flex: none;
+}
 
-        .sh {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            font-size: 18px;
-            font-weight: 600
-        }
+#setb {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 24px;
+  /* Una sola columna, siempre: se lee mejor y scrollea en toda la pantalla */
+  columns: 1;
+}
 
-        #setb {
-            flex: 1;
-            overflow-y: auto;
-            columns: 2;
-            column-gap: 20px;
-            touch-action: pan-y;
-            -webkit-overflow-scrolling: touch
-        }
+#setb section {
+  background: #0e0e10;
+  border: 1px solid #1f1f22;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
 
-        #setb section {
-            break-inside: avoid;
-            background: #0e0e10;
-            border: 1px solid #1f1f22;
-            border-radius: 16px;
-            padding: 12px 14px;
-            margin-bottom: 14px
-        }
+/* En pantallas grandes (tablet/escritorio) sí permitimos 2 columnas */
+@media (min-width: 720px) and (orientation: landscape) {
+  #setb { columns: 2; column-gap: 20px; }
+}
+
+@media (orientation: portrait) {
+  #setb { columns: 1; }
+}
 
         #setb h3 {
             font-size: 12px;
