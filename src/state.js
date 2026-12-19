@@ -10,11 +10,8 @@ export const D = {
   evn:'', evd:'', note:'Hola ✨', pm:'none', rnd:0, ps:0, bg:'#000000',
   ls:0, th:'none', mini:0, nd:0, sw:50, lp:1, dt:'dim', vib:1, pn:4, plb:20, snz:9,
   hch:0, city:'', cq:'',
-  hv0:0, hv1:0, hv2:0, hv3:0, hv4:0, hv5:0, hv6:0, hv7:0, hv8:0, hv9:0, hv10:0
-};
-export const D = {
-  /* ...lo que ya tengas... */
-  wrefresh: 10,
+  hv0:0, hv1:0, hv2:0, hv3:0, hv4:0, hv5:0, hv6:0, hv7:0, hv8:0, hv9:0, hv10:0,
+  wrefresh: 10
 };
 export let S = Object.assign({}, D, LS.g('sb_set', {}));
 let _sT = null;
