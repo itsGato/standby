@@ -12,7 +12,11 @@ export function makeUi({ go, chv, nxV, dbl, setDim, saveDim, getDim }) {
     if (S.rot > 0 && ctx.entered) {
       const f = () => { if (!$('#set').classList.contains('open')) go(nxV(1), 1); rotT = setTimeout(f, S.rot*1000); };
       rotT = setTimeout(f, S.rot*1000);
-    }
+    },
+    /* Bloquea gestos globales cuando los ajustes están abiertos */
+function inOverlay(target) {
+  return target.closest('#set,#ap,#gvModal,#gvPanel,#alarm');
+}
   }
 
   addEventListener('pointerdown', e => {
