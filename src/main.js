@@ -17,6 +17,7 @@ import { makeUi } from './ui.js';
 import { initBackupControls } from './backup.js';
 import { initCookies } from './cookies.js';
 import { showUpdateToast } from './ui.js';
+import { initGovee } from './govee.js';
 
 requestPersistentStorage();
 
@@ -352,6 +353,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) sSNow();
 });
 
+/* Govee */
+initGovee();
 
 /* Service Worker */
 if ('serviceWorker' in navigator) {
