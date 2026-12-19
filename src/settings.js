@@ -124,11 +124,27 @@ export function buildSet(applySet, NAMES, A0, A1, rW, vi, vw) {
       ['Filtro', mkSel('pm', [['none','Ninguno'],['bw','Blanco y negro'],['sepia','Sepia'],['warm','Cálido']])]
     ]),
     sec('Clima', [
-      ['GPS', mkChk('gps')],
-      ['Ciudad', mkTxt('city')],
-      ['Latitud', mkTxt('lat')],
-      ['Longitud', mkTxt('lon')]
-    ]),
+  ['GPS', mkChk('gps')],
+  ['Ciudad', mkTxt('city')],
+  ['Latitud', mkTxt('lat')],
+  ['Longitud', mkTxt('lon')],
+  ['Refrescar cada', mkSel('wrefresh', [
+    ['0.5', '30 segundos'],
+    ['1', '1 minuto'],
+    ['5', '5 minutos'],
+    ['10', '10 minutos'],
+    ['20', '20 minutos'],
+    ['30', '30 minutos'],
+    ['60', '1 hora'],
+    ['120', '2 horas'],
+    ['360', '6 horas'],
+    ['480', '8 horas'],
+    ['720', '12 horas'],
+    ['1440', '24 horas'],
+    ['2880', '48 horas'],
+    ['-1', 'Nunca']
+  ])]
+]),
     sec('Zonas horarias', [
       ['Zonas (coma)', (() => {
         const i = document.createElement('textarea');
