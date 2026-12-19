@@ -2137,3 +2137,85 @@
   #cookieBanner { flex-direction: column; align-items: stretch; }
   #cookieBanner .cb-btns { justify-content: flex-end; }
 }
+/* ===== Govee ===== */
+#gvPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0,0,0,.92);
+  display: none;
+  flex-direction: column;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  font-family: system-ui, sans-serif;
+  color: var(--w);
+}
+#gvPanel.open { display: flex; }
+.gv-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 18px; font-weight: 600; margin-bottom: 12px;
+}
+.gv-header-btns { display: flex; gap: 8px; }
+.gv-header-btns button {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid #2c2c2e; background: #161618; color: var(--w);
+  font-size: 16px; cursor: pointer;
+}
+#gvOffline {
+  background: #ff453a; color: #fff; text-align: center;
+  padding: 8px; border-radius: 10px; margin-bottom: 12px; font-size: 13px;
+}
+#gvList {
+  flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  touch-action: pan-y;
+}
+.gv-empty { color: var(--g); text-align: center; padding: 40px 0; }
+.gv-card {
+  background: #0e0e10; border: 1px solid #2c2c2e; border-radius: 16px; padding: 14px;
+}
+.gv-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.gv-head b { font-size: 15px; font-weight: 600; }
+.gv-sku { color: var(--g); font-size: 12px; }
+.gv-row {
+  display: flex; align-items: center; gap: 10px; padding: 6px 0;
+  font-size: 14px;
+}
+.gv-row > span:first-child { flex: 0 0 80px; color: var(--g); }
+.gv-toggle {
+  width: 44px; height: 26px; border-radius: 13px; border: 0;
+  background: #2c2c2e; color: #fff; font-size: 14px; cursor: pointer;
+  position: relative;
+}
+.gv-toggle.on { background: #ff9f0a; }
+.gv-range { flex: 1; accent-color: #ff9f0a; }
+.gv-val { flex: 0 0 30px; text-align: right; color: var(--g); font-size: 12px; }
+.gv-color { width: 44px; height: 30px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.gv-ctl:disabled { opacity: .4; pointer-events: none; }
+#gvToast {
+  position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
+  background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 999px;
+  padding: 8px 18px; font-size: 13px; opacity: 0; transition: opacity .3s;
+  pointer-events: none;
+}
+#gvToast.on { opacity: 1; }
+#gvModal {
+  position: fixed; inset: 0; z-index: 85; background: rgba(0,0,0,.85);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+#gvModal.open { display: flex; }
+.gv-modal-box {
+  background: #0e0e10; border: 1px solid #2c2c2e; border-radius: 18px;
+  padding: 20px; max-width: 380px; width: 100%;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.gv-modal-box h3 { font-size: 16px; font-weight: 600; }
+.gv-modal-box p { font-size: 13px; color: var(--g); line-height: 1.4; }
+.gv-modal-box input {
+  background: #161618; border: 1px solid #2c2c2e; border-radius: 10px;
+  padding: 10px 12px; color: var(--w); font: inherit; font-size: 14px; outline: 0;
+}
+.gv-modal-btns { display: flex; gap: 8px; justify-content: flex-end; }
+.gv-modal-btns button {
+  padding: 8px 16px; border-radius: 999px; border: 1px solid #2c2c2e;
+  background: #161618; color: var(--w); font: inherit; font-size: 13px; cursor: pointer;
+}
+#gvKeySave { background: #ff9f0a; color: #000; border: 0; font-weight: 600; }
