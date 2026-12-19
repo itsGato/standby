@@ -1,4 +1,4 @@
-const VERSION = 'standby-mod-v2';
+const VERSION = 'standby-mod-v3';
 const CORE = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png',
@@ -6,7 +6,7 @@ const CORE = [
   './src/utils.js', './src/audio.js', './src/clocks.js', './src/weather.js',
   './src/photos.js', './src/timer.js', './src/calendar.js', './src/world.js',
   './src/info.js', './src/ambient.js', './src/alarms.js', './src/bigclock.js',
-  './src/settings.js', './src/calendarExport.js', './src/ui.js', './favicon.ico', './src/backup.js', './src/cookies.js'
+  './src/settings.js', './src/calendarExport.js', './src/ui.js', './favicon.ico', './src/backup.js', './src/cookies.js', './src/govee.js'
 ];
 
 self.addEventListener('install', e => {
