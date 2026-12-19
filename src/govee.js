@@ -3,7 +3,7 @@ import { LS, saveDual } from './storage.js';
 
 /* ===== Configuración ===== */
 const GOVEE_BASE = 'https://openapi.api.govee.com';
-const DEFAULT_PROXY = 'https://corsproxy.io/?url=';
+const DEFAULT_PROXY = 'https://standby.soportecccom.workers.dev/?url=';
 
 let apiKey = LS.g('govee_api_key', '');
 let proxyUrl = LS.g('govee_proxy', DEFAULT_PROXY);
