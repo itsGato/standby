@@ -1,4 +1,4 @@
-const VERSION = 'standby-mod-v4';
+const VERSION = 'standby-mod-v5';
 const CORE = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png',
