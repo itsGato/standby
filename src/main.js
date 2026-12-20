@@ -392,3 +392,19 @@ window.addEventListener('govee-enabled', () => {
     vd();
   }
 });
+/* ===== Volver a pantalla completa al tocar si se ha perdido ===== */
+function isFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function requestFS() {
+  const el = document.documentElement;
+  const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!fn) return;
+  try { fn.call(el, { navigationUI: 'hide' }); } catch (e) {}
+}
+document.addEventListener('pointerdown', () => {
+  if (!ctx.entered) return;          // no hacer nada en la pantalla de inicio
+  if (isFullscreen()) return;        // ya estamos en pantalla completa
+  requestFS();
+  try { screen.orientation.lock('landscape'); } catch (e) {}
+});
