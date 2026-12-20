@@ -2371,3 +2371,93 @@
   overflow: hidden;
   white-space: nowrap;
 }
+/* ===== Bajar el tamaño de TODOS los relojes en móvil horizontal ===== */
+
+/* 1) Base general: reduce el --bs y el --sq para todos los relojes */
+.cb {
+  --bs: min(16vw, 40vh) !important;
+  --sq: min(70vh, 80vw) !important;
+}
+.cb.sm {
+  --bs: min(10vw, 24vh) !important;
+  --sq: min(50vh, 50vw) !important;
+}
+
+/* 2) Digital: ya lo tenías, lo reforzamos */
+.big {
+  font-size: var(--bs) !important;
+  max-width: 92vw;
+  max-height: 60vh;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 3) Flip 3D: cada dígito */
+.cd {
+  width: min(14vw, 28vh) !important;
+  height: min(20vw, 40vh) !important;
+  font-size: min(15vw, 32vh) !important;
+}
+
+/* 4) Fecha gigante */
+.dtn {
+  font-size: min(42vh, 26vw) !important;
+}
+.pgc .dtn {
+  font-size: min(32vh, 20vw) !important;
+}
+
+/* 5) Hoja de calendario */
+.pgc {
+  width: min(42vh, 28vw) !important;
+  height: min(56vh, 38vw) !important;
+}
+
+/* 6) 7 segmentos: SVG */
+.fs svg {
+  width: min(72vw, 130vh) !important;
+  height: auto !important;
+}
+
+/* 7) Palabras */
+.fw .w {
+  font-size: min(9vw, 17vh) !important;
+}
+
+/* 8) Apilado (stacked) */
+.fk .st {
+  font-size: min(34vh, 26vw) !important;
+}
+
+/* 9) Binario */
+.bc i {
+  width: min(6.4vw, 12vh) !important;
+  height: min(6.4vw, 12vh) !important;
+}
+
+/* 10) Arco solar: SVG */
+.fa svg {
+  width: min(70vw, 105vh) !important;
+  height: auto !important;
+}
+
+/* 11) Minimalista / Abstracto / Gamer */
+.mn-time,
+.ab-time {
+  font-size: min(22vw, 42vh) !important;
+}
+.gm-time {
+  font-size: min(26vw, 44vh) !important;
+}
+
+/* 12) Anillos y órbita: SVG dentro de --sq */
+.fr svg,
+.fo svg {
+  width: var(--sq) !important;
+  height: var(--sq) !important;
+}
+
+/* 13) Vista "reloj grande + clima" (v10) */
+.bc-time {
+  font-size: min(18vw, 36vh) !important;
+}
