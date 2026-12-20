@@ -58,12 +58,13 @@ const V2 = [
 ];
 const V3 = [{ n:'Ken Burns', s:8, kb:1 },{ n:'Ken Burns con hora', s:8, kb:1, c:1 },{ n:'Fundido sin recorte', s:6, fit:1 }];
 const V4 = [
+  { n:'Temporizador', t:1, ac:'#64d2ff' },
+  { n:'Cronómetro', sw:1, ac:'#30d158' },
   { n:'Pomodoro 25 / 5', w:25, b:5, ac:'#ff453a' },
   { n:'Pomodoro 50 / 10', w:50, b:10, ac:'#ff9f0a' },
-  { n:'Personalizado', w:15, b:3, ac:'#64d2ff', cu:1 },
-  { n:'Cronómetro', sw:1, ac:'#30d158' },
   { n:'Estudio 90 / 15', w:90, b:15, ac:'#bf5af2' },
-  { n:'Cuenta atrás 10 min', w:10, b:2, ac:'#ffd60a' }
+  { n:'Cuenta atrás 10 min', w:10, b:2, ac:'#ffd60a' },
+  { n:'Personalizado', w:15, b:3, ac:'#64d2ff', cu:1 }
 ];
 const V5 = [{ n:'Mes y día gigante', k:0 },{ n:'Mes completo', k:1 },{ n:'Semana', k:2 }];
 const V6 = [{ n:'Lista', c:'' },{ n:'Cuadrícula', c:'g4' },{ n:'Dos gigantes', c:'g2' }];
@@ -93,7 +94,14 @@ function A0(i) { sv($('#v0'), V0[i]); c0.set(V0[i].f); }
 function A1(i) { sv($('#v1'), V1[i]); c1.set(V1[i].f); }
 function A2() { rW(V2, ctx.vi); }
 function A3(i) { const x=V3[i], v=$('#v3'); P.cfg=x; v.classList.toggle('ct',!!x.fit); v.classList.toggle('hc',!!x.c); v.style.setProperty('--s', x.s+'s'); sched(() => ctx.vw); }
-function A4(i) { const x=V4[i], v=$('#v4'); v.style.setProperty('--ac', x.ac); v.classList.toggle('cu',!!x.cu); v.classList.toggle('sw',!!x.sw); tReset(); }
+function A4(i) {
+  const x = V4[i], v = $('#v4');
+  v.style.setProperty('--ac', x.ac);
+  v.classList.toggle('cu', !!x.cu);
+  v.classList.toggle('sw', !!x.sw);
+  v.classList.toggle('tn', !!x.t);
+  tReset();
+}
 function A5() { ckReset(); }
 function A6() { ckReset(); }
 function A7() { ckReset(); }
@@ -203,7 +211,7 @@ pLoad();
 
 /* Timer */
 setVi4(() => ctx.vi[4]);
-initTimer(V4, () => { try { if (S.vib && navigator.vibrate) navigator.vibrate([250,120,250]); } catch(e){} });
+initTimer(V4, () => { try { if (S.vib && navigator.vibrate) navigator.vibrate([250,120,250]); } catch(e){} }, () => ctx.vw);
 initTimerControls();
 
 /* Audio */
