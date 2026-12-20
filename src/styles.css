@@ -2461,3 +2461,226 @@
 .bc-time {
   font-size: min(18vw, 36vh) !important;
 }
+/* ===== Escalado global para que NADA se salga de pantalla (horizontal móvil) ===== */
+
+/* 1. Relojes base */
+.cb {
+  --bs: min(15vw, 38vh) !important;
+  --sq: min(68vh, 76vw) !important;
+}
+.cb.sm {
+  --bs: min(9vw, 20vh) !important;
+  --sq: min(46vh, 44vw) !important;
+}
+.big, .big span, .big b {
+  font-size: var(--bs) !important;
+  max-width: 92vw;
+  max-height: 58vh;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 2. Vista Clima (#v2) — tu foto */
+.wt {
+  font-size: min(24vw, 44vh) !important;
+  line-height: 1 !important;
+}
+.wc {
+  gap: 3vw !important;
+  max-width: 96vw;
+}
+.wd {
+  font-size: min(3.2vh, 2.4vw) !important;
+  gap: .6vh !important;
+  max-width: 52vw;
+}
+#v2.mi .wt {
+  font-size: min(26vw, 46vh) !important;
+}
+#v2.hrs .wt {
+  font-size: min(16vw, 30vh) !important;
+}
+.hr div {
+  font-size: min(3vh, 2vw) !important;
+}
+.hr {
+  gap: 2vw !important;
+}
+#wr {
+  bottom: max(16px, 3vh) !important;
+}
+
+/* 3. Vista dividida (#v1) */
+.dd b {
+  font-size: min(4vh, 2.8vw) !important;
+}
+.dd span {
+  font-size: min(2.8vh, 2vw) !important;
+}
+.R h2 {
+  font-size: min(3.2vh, 2.2vw) !important;
+}
+.tasks li {
+  font-size: min(3vh, 2.2vw) !important;
+}
+
+/* 4. Variantes de reloj que usan tamaños propios */
+.cd {
+  width: min(13vw, 26vh) !important;
+  height: min(18vw, 36vh) !important;
+  font-size: min(13vw, 28vh) !important;
+}
+.dtn {
+  font-size: min(40vh, 24vw) !important;
+}
+.pgc .dtn {
+  font-size: min(30vh, 18vw) !important;
+}
+.pgc {
+  width: min(40vh, 26vw) !important;
+  height: min(52vh, 34vw) !important;
+}
+.pgh {
+  height: min(10vh, 6vw) !important;
+  font-size: min(5vh, 3vw) !important;
+}
+.fs svg {
+  width: min(68vw, 120vh) !important;
+  height: auto !important;
+}
+.fw .w {
+  font-size: min(8.5vw, 16vh) !important;
+}
+.fk .st {
+  font-size: min(32vh, 24vw) !important;
+}
+.fk s {
+  font-size: min(7vh, 4.5vw) !important;
+}
+.bc i {
+  width: min(6vw, 11vh) !important;
+  height: min(6vw, 11vh) !important;
+}
+.fa svg {
+  width: min(65vw, 100vh) !important;
+  height: auto !important;
+}
+.mn-time, .ab-time {
+  font-size: min(20vw, 40vh) !important;
+}
+.gm-time {
+  font-size: min(24vw, 42vh) !important;
+}
+.fr svg, .fo svg {
+  width: var(--sq) !important;
+  height: var(--sq) !important;
+}
+
+/* 5. Temporizador (#v4) */
+.ring {
+  width: min(56vh, 32vw) !important;
+  height: min(56vh, 32vw) !important;
+}
+#tt {
+  font-size: min(16vh, 10vw) !important;
+}
+#v4.sw #tt {
+  font-size: min(9vh, 5.6vw) !important;
+}
+.tx small {
+  font-size: min(2.6vh, 1.8vw) !important;
+}
+.tc #tr {
+  width: min(16vh, 12vw) !important;
+  height: min(16vh, 12vw) !important;
+  font-size: min(6vh, 4vw) !important;
+}
+.tc button {
+  width: min(12vh, 9vw) !important;
+  height: min(12vh, 9vw) !important;
+  font-size: min(4.4vh, 3vw) !important;
+}
+
+/* 6. Reloj grande + clima (#v10) */
+.bc-time {
+  font-size: min(16vw, 34vh) !important;
+}
+.bc-date {
+  font-size: min(3vh, 2vw) !important;
+}
+.bc-weather {
+  font-size: min(3.8vh, 2.4vw) !important;
+}
+
+/* 7. Calendario (#v5) */
+.cl1 b {
+  font-size: min(34vh, 20vw) !important;
+}
+.cl1 i {
+  font-size: min(5vh, 3.2vw) !important;
+}
+.cl1 span {
+  font-size: min(4.2vh, 2.6vw) !important;
+}
+.cg u {
+  font-size: min(3.6vh, 2.2vw) !important;
+}
+.cg u.h {
+  font-size: min(2.4vh, 1.6vw) !important;
+}
+.cg.wk u {
+  padding: 2.4vh 0 !important;
+  font-size: min(12vh, 7vw) !important;
+}
+
+/* 8. Mundo (#v6) e Info (#v7) */
+.wi b {
+  font-size: min(4.4vh, 2.8vw) !important;
+}
+.wi i {
+  font-size: min(8.5vh, 5.4vw) !important;
+}
+.wl.g2 .wi i {
+  font-size: min(26vh, 14vw) !important;
+}
+.inf.r svg {
+  width: min(26vh, 15vw) !important;
+}
+.inf.r > div {
+  font-size: min(3vh, 2vw) !important;
+}
+.cdn {
+  font-size: min(38vh, 22vw) !important;
+}
+.cdl {
+  font-size: min(5vh, 3.2vw) !important;
+}
+.nt2 {
+  font-size: min(4vh, 2.6vw) !important;
+}
+
+/* 9. Alarmas (#v9) */
+.aln b {
+  font-size: min(24vh, 13vw) !important;
+}
+.aln span {
+  font-size: min(3.2vh, 2vw) !important;
+}
+.ar b {
+  font-size: min(6vh, 4vw) !important;
+}
+.ar div {
+  font-size: min(2.8vh, 1.8vw) !important;
+}
+#v9[data-m="1"] .aln b {
+  font-size: min(34vh, 18vw) !important;
+}
+
+/* 10. Govee (#v11) */
+.gv-device-name, .gv-dev-sel {
+  font-size: min(2.6vh, 1.7vw) !important;
+}
+.gv-color-btn {
+  width: min(5.4vh, 6vw) !important;
+  height: min(5.4vh, 6vw) !important;
+}
