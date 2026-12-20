@@ -2357,3 +2357,15 @@
   touch-action: pan-y !important;
   padding-bottom: 32px !important;
 }
+/* Reloj digital más pequeño y sin desbordar */
+.cb {
+  --bs: min(24vw, 52vh) !important;
+}
+.cb.sm {
+  --bs: min(14vw, 32vh) !important;
+}
+.big {
+  font-size: var(--bs) !important;
+  max-width: 95vw;
+  overflow: hidden;
+}
