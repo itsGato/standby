@@ -17,56 +17,103 @@
 <link rel="stylesheet" href="./src/styles.css">
 </head>
 <body data-v="0">
+
 <div id="app">
   <div id="stage">
+
+    <!-- v0: Relojes -->
     <section class="view on" id="v0"><div class="cb" id="c0"></div></section>
+
+    <!-- v1: Vista dividida (reloj + tareas) -->
     <section class="view" id="v1">
       <div class="sp">
-        <div class="L"><div class="cb sm" id="c1"></div><div class="dd"><b></b><span></span></div></div>
-        <div class="R"><h2>Tareas</h2><ul class="tasks" id="tl"></ul>
-          <div class="add ctl"><input id="ti" placeholder="Nueva tarea" maxlength="60" enterkeyhint="done"><button id="ta">Añadir</button></div>
+        <div class="L">
+          <div class="cb sm" id="c1"></div>
+          <div class="dd"><b></b><span></span></div>
+        </div>
+        <div class="R">
+          <h2>Tareas</h2>
+          <ul class="tasks" id="tl"></ul>
+          <div class="add ctl">
+            <input id="ti" placeholder="Nueva tarea" maxlength="60" enterkeyhint="done">
+            <button id="ta">Añadir</button>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- v2: Clima -->
     <section class="view" id="v2">
       <div class="fx" id="fx"></div>
       <div class="wc">
         <div class="wt" id="wt">--</div>
-        <div class="wd"><b id="w1"></b><span id="w2"></span><span id="w3"></span><span id="w4"></span><span id="w5"></span></div>
+        <div class="wd">
+          <b id="w1"></b>
+          <span id="w2"></span>
+          <span id="w3"></span>
+          <span id="w4"></span>
+          <span id="w5"></span>
+        </div>
         <div class="hr" id="hr"></div>
       </div>
       <button id="wr" class="ctl" hidden>Reintentar</button>
     </section>
+
+    <!-- v3: Marco de fotos -->
     <section class="view" id="v3">
       <img alt=""><img alt="">
       <div class="pe" id="pe">Elige fotos de tu móvil para el marco</div>
       <div class="pc" id="pc"></div>
       <label class="pb ctl"><input type="file" id="pf" multiple accept="image/*" hidden>Elegir fotos</label>
     </section>
+
+    <!-- v4: Temporizador / Cronómetro / Pomodoro -->
     <section class="view" id="v4">
       <div class="tm">
         <div class="ring">
           <svg viewBox="-100 -100 200 200">
             <circle r="90" fill="none" stroke="#1c1c1e" stroke-width="6"/>
-            <circle id="tp" r="90" fill="none" stroke="var(--ac)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)"/>
+            <circle id="tp" r="90" fill="none" stroke="var(--ac)" stroke-width="6"
+                    stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"
+                    transform="rotate(-90)"/>
           </svg>
-          <div class="tx"><div id="tt">25:00</div><small id="tlb">Concentración</small></div>
+          <div class="tx">
+            <div id="tt">05:00</div>
+            <small id="tlb">Temporizador</small>
+          </div>
+          <div class="laps" id="laps"></div>
         </div>
         <div class="tc ctl">
-          <div class="r"><button id="tr">▶</button></div>
-          <div class="r"><button id="tz" aria-label="Reiniciar">↺</button><button id="tk" aria-label="Siguiente fase">⏭</button></div>
-          <div class="r adj"><button data-a="-5">−5</button><button data-a="-1">−1</button><button data-a="1">+1</button><button data-a="5">+5</button></div>
+          <div class="r"><button id="tr" aria-label="Play/Pausa">▶</button></div>
+          <div class="r">
+            <button id="tz" aria-label="Reiniciar">↺</button>
+            <button id="tk" aria-label="Siguiente">⏭</button>
+          </div>
+          <div class="r adj">
+            <button data-a="-5">−5</button>
+            <button data-a="-1">−1</button>
+            <button data-a="1">+1</button>
+            <button data-a="5">+5</button>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- v5: Calendario -->
     <section class="view" id="v5">
       <div class="cal">
         <div class="cl1"><i id="c5w"></i><b id="c5d"></b><span id="c5m"></span></div>
         <div class="cg" id="cg"></div>
       </div>
     </section>
+
+    <!-- v6: Mundo -->
     <section class="view" id="v6"><div class="wl" id="wl"></div></section>
+
+    <!-- v7: Info -->
     <section class="view" id="v7"><div class="inf" id="inf"></div></section>
+
+    <!-- v8: Ambiente -->
     <section class="view" id="v8" data-m="0">
       <div class="au"><i></i><i></i><i></i></div>
       <canvas id="cv"></canvas>
@@ -74,6 +121,8 @@
       <div class="qt" id="qt"></div>
       <div class="amc" id="amc"></div>
     </section>
+
+    <!-- v9: Alarmas -->
     <section class="view" id="v9" data-m="0">
       <div class="alv">
         <div class="aln" id="aln"></div>
@@ -88,44 +137,105 @@
         </div>
       </div>
     </section>
+
+    <!-- v10: Reloj grande + clima -->
     <section class="view" id="v10">
       <div class="big-clock">
         <div class="bc-time" id="bcTime">00:00:00</div>
         <div class="bc-date" id="bcDate">—</div>
-        <div class="bc-weather"><i class="fa-solid fa-sun" id="bcIcon"></i><span id="bcWx">—</span></div>
+        <div class="bc-weather">
+          <i class="fa-solid fa-sun" id="bcIcon"></i>
+          <span id="bcWx">—</span>
+        </div>
       </div>
     </section>
-  </div>
+
+    <!-- v11: Govee (se rellena dinámicamente desde govee.js) -->
+    <section class="view" id="v11"></section>
+
+  </div><!-- /#stage -->
+
+  <!-- Barra de estado (batería / red) -->
   <div id="st"><span id="bt" hidden></span><span id="nw"></span></div>
+  <!-- Toast de navegación -->
   <div id="nm"></div>
+  <!-- Mini reloj -->
   <div id="mc"></div>
+  <!-- Footer fecha/clima -->
   <div id="ft"><div id="dt"></div><div id="wx"></div></div>
+  <!-- Dots de vistas -->
   <div id="dots" class="ctl"></div>
+  <!-- Dots verticales de variantes -->
   <div id="vd" class="ctl"></div>
+
+  <!-- Menú superior derecho -->
   <div id="mn" class="ctl">
     <div id="ap">
       <div class="row">
-        <button data-n="off" class="on">Apagado</button><button data-n="white">Blanco</button>
-        <button data-n="brown">Marrón</button><button data-n="rain">Lluvia</button>
-        <button data-n="pink">Rosa</button><button data-n="ocean">Océano</button>
-        <button data-n="wind">Viento</button><button data-n="fan">Ventilador</button>
-        <button data-n="fire">Fuego</button>
+        <button data-n="off" class="on"><i class="fa-solid fa-volume-xmark"></i> Apagado</button>
+        <button data-n="white"><i class="fa-solid fa-wave-square"></i> Blanco</button>
+        <button data-n="brown"><i class="fa-solid fa-mountain"></i> Marrón</button>
+        <button data-n="rain"><i class="fa-solid fa-cloud-rain"></i> Lluvia</button>
+        <button data-n="pink"><i class="fa-solid fa-music"></i> Rosa</button>
+        <button data-n="ocean"><i class="fa-solid fa-water"></i> Océano</button>
+        <button data-n="wind"><i class="fa-solid fa-wind"></i> Viento</button>
+        <button data-n="fan"><i class="fa-solid fa-fan"></i> Ventilador</button>
+        <button data-n="fire"><i class="fa-solid fa-fire"></i> Fuego</button>
       </div>
       <input type="range" id="vol" min="0" max="1" step=".01" value=".4" aria-label="Volumen">
     </div>
     <div class="row">
-      <button id="bn">Noche: auto</button>
-      <button id="bs">♪ Sonido</button>
-      <button id="bg">⚙ Ajustes</button>
+      <button id="bn"><i class="fa-solid fa-moon"></i> Noche: auto</button>
+      <button id="bs"><i class="fa-solid fa-volume-high"></i> Sonido</button>
+      <button id="bg"><i class="fa-solid fa-gear"></i> Ajustes</button>
+    </div>
+  </div>
+</div><!-- /#app -->
+
+<!-- Overlays (fuera de #app para que no les afecte touch-action: none) -->
+
+<div id="set">
+  <div class="sh">
+    <span>Ajustes</span>
+    <button id="sx">Cerrar</button>
+  </div>
+  <div id="setb"></div>
+</div>
+
+<div id="alarm">
+  <b id="alt"></b>
+  <span><i class="fa-solid fa-bell"></i> Toca para parar</span>
+  <button id="snz">Posponer</button>
+</div>
+
+<div id="tnModal">
+  <div class="tn-box">
+    <h3>Temporizador</h3>
+    <div class="tn-row">
+      <label>Horas <input id="tnH" type="number" min="0" max="23" value="0"></label>
+      <label>Min <input id="tnM" type="number" min="0" max="59" value="5"></label>
+      <label>Seg <input id="tnS" type="number" min="0" max="59" value="0"></label>
+    </div>
+    <div class="tn-btns">
+      <button id="tnCancel">Cancelar</button>
+      <button id="tnSave">Guardar</button>
     </div>
   </div>
 </div>
-<div id="set"><div class="sh"><span>Ajustes</span><button id="sx">Cerrar</button></div><div id="setb"></div></div>
-<div id="alarm"><b id="alt"></b><span>⏰ Toca para parar</span><button id="snz">Posponer</button></div>
+
 <div id="dim"></div>
 <div id="tint"></div>
-<div id="rot"><div class="ph"></div>Gira el móvil en horizontal</div>
-<div id="gate"><h1>StandBy</h1><p>Toca para entrar</p><small>Pantalla completa · horizontal · relojes, tareas, clima, fotos y temporizador</small></div>
+
+<div id="rot">
+  <div class="ph"></div>
+  Gira el móvil en horizontal
+</div>
+
+<div id="gate">
+  <h1>StandBy</h1>
+  <p>Toca para entrar</p>
+  <small>Pantalla completa · horizontal · relojes, tareas, clima, fotos y temporizador</small>
+</div>
 
 <script type="module" src="./src/main.js"></script>
 </body>
